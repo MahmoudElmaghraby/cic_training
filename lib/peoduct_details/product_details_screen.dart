@@ -1,3 +1,4 @@
+import 'package:cic_training/peoduct_details/widgets/add_to_cart_button.dart';
 import 'package:cic_training/peoduct_details/widgets/colors_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -10,24 +11,7 @@ class ProductDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: Container(
-        padding: EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          border: BoxBorder.all(color: Colors.red),
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(40),
-            topRight: Radius.circular(40),
-          ),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text('Add to cart', style: TextStyle(fontSize: 25)),
-            SizedBox(width: 20),
-            Icon(Icons.shopping_cart),
-          ],
-        ),
-      ),
+      bottomNavigationBar: AddToCartButton(),
       appBar: AppBar(
         leading: IconButton(
           onPressed: () {
