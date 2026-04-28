@@ -17,6 +17,8 @@ class _ColorsWidgetState extends State<ColorsWidget> {
 
   int currentColorIndex = 0;
 
+
+
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -28,6 +30,7 @@ class _ColorsWidgetState extends State<ColorsWidget> {
               onTap: () {
                 setState(() {
                   currentColorIndex = index;
+
                 });
               },
               child: Stack(

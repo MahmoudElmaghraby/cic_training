@@ -73,19 +73,25 @@ class _ProductsCridState extends State<ProductsCrid> {
               });
             },
             children: [
-              Padding(
-                padding: const EdgeInsets.only(left: 16),
-                child: GridView.count(
-                  crossAxisCount: 2,
-                  children: List.generate(
-                    ProductModel.dummyProducts.length,
-                    (index) => ProductCardWidget(
-                      myProductModel: ProductModel.dummyProducts[index],
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  double maxWidth = constraints.maxWidth;
+                  int numOfProductsInRow =maxWidth > 600 && maxWidth < 900 ?  3 : 2;
+                  return Padding(
+                    padding: const EdgeInsets.only(left: 16),
+                    child: GridView.count(
+                      crossAxisCount: numOfProductsInRow,
+                      children: List.generate(
+                        ProductModel.dummyProducts.length,
+                            (index) => ProductCardWidget(
+                          myProductModel: ProductModel.dummyProducts[index],
+                        ),
+                      ),
+                      crossAxisSpacing: 3,
+                      childAspectRatio: numOfProductsInRow == 2 ? 0.9 : 1.3,
                     ),
-                  ),
-                  crossAxisSpacing: 5,
-                  childAspectRatio: 0.9,
-                ),
+                  );
+                },
               ),
               Center(child: Text('popular screen')),
               Center(child: Text('newest screen')),

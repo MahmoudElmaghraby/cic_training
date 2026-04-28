@@ -1,33 +1,21 @@
+import 'package:cic_training/peoduct_details/widgets/add_to_cart_widget.dart';
 import 'package:cic_training/peoduct_details/widgets/colors_widget.dart';
 import 'package:flutter/material.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
   String image;
   String name;
+  String id;
 
-  ProductDetailsScreen(this.image, this.name);
+  ProductDetailsScreen(this.image, this.name, this.id);
 
   @override
   Widget build(BuildContext context) {
+
+    var screenSize = MediaQuery.of(context).size;
+
     return Scaffold(
-      bottomNavigationBar: Container(
-        padding: EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          border: BoxBorder.all(color: Colors.red),
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(40),
-            topRight: Radius.circular(40),
-          ),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text('Add to cart', style: TextStyle(fontSize: 25)),
-            SizedBox(width: 20),
-            Icon(Icons.shopping_cart),
-          ],
-        ),
-      ),
+      bottomNavigationBar: AddToCartWidget(),
       appBar: AppBar(
         leading: IconButton(
           onPressed: () {
@@ -48,20 +36,22 @@ class ProductDetailsScreen extends StatelessWidget {
         ],
       ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Image.network(image),
-              Text(name, style: TextStyle(fontSize: 30)),
-              Text(
-                'Limited edition nike sneakers, marketed in 2021 over 20+ countries globally',
-                style: TextStyle(fontSize: 25),
-              ),
-              Text('Colors available'),
-              ColorsWidget(),
-            ],
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Hero(child: Image.network(image, height: screenSize.width * 0.4,), tag: 'image${id}',),
+                Text(name, style: TextStyle(fontSize: 30)),
+                Text(
+                  'Limited edition nike sneakers, marketed in 2021 over 20+ countries globally',
+                  style: TextStyle(fontSize: 25),
+                ),
+                Text('Colors available'),
+                ColorsWidget(),
+              ],
+            ),
           ),
         ),
       ),
